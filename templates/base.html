@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}CVGenius AI | Build Smarter, Match Better{% endblock %}</title>
+
+    <meta name="description" content="Build, analyze and improve your resume with ZenCV.">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="/" class="logo">
+                <span>CV</span>Genius AI
+            </a>
+
+            <div class="nav-links">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'analyzer' %}">Resume Analyzer</a>
+                <a href="{% url 'builder' %}">Resume Builder</a>
+                <a href="{% url 'jd_match' %}">JD Match</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="alert {{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+    <p>© 2026 CVGenius AI. All rights reserved.</p>
+    <p>Build Smarter. Match Better. Get Hired.</p>
+    <p>Created by Dinesh.</p>
+    </footer>
+
+    <script src="{% static 'js/app.js' %}" defer></script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

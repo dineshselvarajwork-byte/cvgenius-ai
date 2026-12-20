@@ -1,0 +1,374 @@
+{% extends 'base.html' %}
+
+{% block title %}Resume Builder | CVGenius AI{% endblock %}
+
+{% block content %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenCV - Resume Builder</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            margin: 0;
+            padding: 30px 15px;
+            color: #222;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+        }
+
+        h1 {
+            text-align: center;
+            color: #3730a3;
+        }
+
+        h2 {
+            margin-top: 30px;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 10px;
+            color: #3730a3;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 13px 20px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            color: white;
+            background: #4f46e5;
+        }
+
+        button:hover {
+            background: #3730a3;
+        }
+
+        .download {
+            background: #059669;
+            margin-left: 10px;
+        }
+
+        .download:hover {
+            background: #047857;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #4f46e5;
+            text-decoration: none;
+        }
+
+        .message {
+            padding: 12px;
+            background: #fee2e2;
+            color: #991b1b;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>ZenCV Resume Builder</h1>
+    <p style="text-align:center;">
+        Create your professional resume in minutes.
+    </p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <h2>Personal Information</h2>
+
+        <label>Full Name</label>
+        <input type="text" name="name" required>
+
+        <label>Professional Title</label>
+        <input type="text" name="title" placeholder="Python Developer">
+
+        <label>Email</label>
+        <input type="email" name="email">
+
+        <label>Phone</label>
+        <input type="text" name="phone">
+
+        <label>Location</label>
+        <input type="text" name="location">
+
+        <label>LinkedIn Profile</label>
+        <input type="text" name="linkedin">
+
+        <h2>Professional Summary</h2>
+
+        <textarea name="summary"
+            placeholder="Write a short professional summary..."></textarea>
+
+        <h2>Skills</h2>
+
+        <textarea name="skills"
+            placeholder="Python, Django, HTML, CSS, JavaScript, SQL"></textarea>
+
+        <h2>Education</h2>
+
+<div id="education-container">
+
+    <div class="education-entry">
+
+        <label>Degree</label>
+        <input type="text" name="edu_degree">
+
+        <label>School / College</label>
+        <input type="text" name="edu_school">
+
+        <label>Dates</label>
+        <input type="text" name="edu_dates">
+
+        <label>Details</label>
+        <textarea name="edu_details"></textarea>
+
+        <button type="button" onclick="removeEntry(this)">
+            Remove Education
+        </button>
+
+    </div>
+
+</div>
+
+<button type="button" onclick="addEducation()">
+    + Add Education
+</button>
+
+        <h2>Work Experience</h2>
+
+<div id="experience-container">
+
+    <div class="experience-entry">
+
+        <label>Job Title</label>
+        <input type="text" name="exp_title">
+
+        <label>Company</label>
+        <input type="text" name="exp_company">
+
+        <label>Dates</label>
+        <input type="text" name="exp_dates">
+
+        <label>Responsibilities</label>
+        <textarea name="exp_bullets"></textarea>
+
+        <button type="button" onclick="removeEntry(this)">
+            Remove Experience
+        </button>
+
+    </div>
+
+</div>
+
+<button type="button" onclick="addExperience()">
+    + Add Experience
+</button>
+
+       <h2>Projects</h2>
+
+<div id="project-container">
+
+    <div class="project-entry">
+
+        <label>Project Name</label>
+        <input type="text" name="proj_name">
+
+        <label>Technologies Used</label>
+        <input type="text" name="proj_tech">
+
+        <label>Project Description</label>
+        <textarea name="proj_desc"></textarea>
+
+        <button type="button" onclick="removeEntry(this)">
+            Remove Project
+        </button>
+
+    </div>
+
+</div>
+
+<button type="button" onclick="addProject()">
+    + Add Project
+</button>
+
+        <h2>Certifications</h2>
+
+        <textarea name="certifications"
+            placeholder="Enter one certification per line"></textarea>
+
+        <h2>Resume Design</h2>
+
+        <label>Select Template</label>
+
+        <select name="template">
+            <option value="modern">Modern Template</option>
+            <option value="classic">Classic Template</option>
+        </select>
+
+        <button type="submit"
+            formaction="{% url 'builder_preview' %}">
+            Preview Resume
+        </button>
+
+        <button type="submit"
+            class="download"
+            formaction="{% url 'builder_download' %}">
+            Download PDF
+        </button>
+
+    </form>
+
+    <a href="/" class="back">← Back to Home</a>
+
+</div>
+
+</body>
+<script>
+
+function removeEntry(button) {
+    const entry = button.parentElement;
+    const container = entry.parentElement;
+
+    if (container.children.length > 1) {
+        entry.remove();
+    } else {
+        alert("At least one entry must remain.");
+    }
+}
+
+function addEducation() {
+    const container = document.getElementById("education-container");
+
+    const entry = document.createElement("div");
+    entry.className = "education-entry";
+
+    entry.innerHTML = `
+        <hr>
+        <label>Degree</label>
+        <input type="text" name="edu_degree">
+
+        <label>School / College</label>
+        <input type="text" name="edu_school">
+
+        <label>Dates</label>
+        <input type="text" name="edu_dates">
+
+        <label>Details</label>
+        <textarea name="edu_details"></textarea>
+
+        <button type="button" onclick="removeEntry(this)">
+            Remove Education
+        </button>
+    `;
+
+    container.appendChild(entry);
+}
+
+function addExperience() {
+    const container = document.getElementById("experience-container");
+
+    const entry = document.createElement("div");
+    entry.className = "experience-entry";
+
+    entry.innerHTML = `
+        <hr>
+        <label>Job Title</label>
+        <input type="text" name="exp_title">
+
+        <label>Company</label>
+        <input type="text" name="exp_company">
+
+        <label>Dates</label>
+        <input type="text" name="exp_dates">
+
+        <label>Responsibilities</label>
+        <textarea name="exp_bullets"></textarea>
+
+        <button type="button" onclick="removeEntry(this)">
+            Remove Experience
+        </button>
+    `;
+
+    container.appendChild(entry);
+}
+
+function addProject() {
+    const container = document.getElementById("project-container");
+
+    const entry = document.createElement("div");
+    entry.className = "project-entry";
+
+    entry.innerHTML = `
+        <hr>
+        <label>Project Name</label>
+        <input type="text" name="proj_name">
+
+        <label>Technologies Used</label>
+        <input type="text" name="proj_tech">
+
+        <label>Project Description</label>
+        <textarea name="proj_desc"></textarea>
+
+        <button type="button" onclick="removeEntry(this)">
+            Remove Project
+        </button>
+    `;
+
+    container.appendChild(entry);
+}
+
+</script>
+</html>
+
+
+{% endblock %}

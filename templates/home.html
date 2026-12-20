@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | ZenCV{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>Build Your Career with CVGenius AI</h1>
+
+<p>
+    Create professional resumes, improve your ATS score,
+    and discover better job opportunities with intelligent tools.
+</p>
+
+    <a href="{% url 'builder' %}" class="btn btn-primary">
+        Build Your Resume
+    </a>
+
+    <a href="{% url 'analyzer' %}" class="btn btn-secondary">
+        Analyze Resume
+    </a>
+</section>
+
+<section class="features">
+
+    <div class="feature-card">
+        <h2>Resume Analyzer</h2>
+        <p>Analyze your resume and discover ways to improve your ATS score.</p>
+        <a href="{% url 'analyzer' %}">Explore →</a>
+    </div>
+
+    <div class="feature-card">
+        <h2>Resume Builder</h2>
+        <p>Create professional resumes and download them as PDFs.</p>
+        <a href="{% url 'builder' %}">Explore →</a>
+    </div>
+
+    <div class="feature-card">
+        <h2>Job Description Match</h2>
+        <p>Compare your resume with job descriptions and identify missing skills.</p>
+        <a href="{% url 'jd_match' %}">Explore →</a>
+    </div>
+
+</section>
+
+{% endblock %}

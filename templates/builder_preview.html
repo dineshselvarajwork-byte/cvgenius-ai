@@ -1,0 +1,206 @@
+{% extends 'base.html' %}
+
+{% block title %}Resume Preview | CVGenius AI{% endblock %}
+
+{% block content %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ data.name }} - Resume Preview</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef0f5;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .resume {
+            background: white;
+            padding: 45px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #3730a3;
+            margin-bottom: 5px;
+        }
+
+        h3 {
+            color: #4f46e5;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 7px;
+            margin-top: 30px;
+        }
+
+        .contact {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .item {
+            margin-bottom: 18px;
+        }
+
+        .actions {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        button, .back {
+            display: inline-block;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            background: #4f46e5;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 15px;
+            margin: 5px;
+        }
+
+        .back {
+            background: #64748b;
+        }
+
+        button:hover {
+            background: #3730a3;
+        }
+
+        ul {
+            padding-left: 22px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .resume {
+                box-shadow: none;
+                padding: 20px;
+            }
+
+            .actions {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="resume">
+
+        <h1>{{ data.name }}</h1>
+
+        <h2>{{ data.title }}</h2>
+
+        <div class="contact">
+            {{ data.email }} |
+            {{ data.phone }} |
+            {{ data.location }}
+
+            {% if data.linkedin %}
+                <br>LinkedIn: {{ data.linkedin }}
+            {% endif %}
+        </div>
+
+        {% if data.summary %}
+            <h3>Professional Summary</h3>
+            <p>{{ data.summary|linebreaksbr }}</p>
+        {% endif %}
+
+        {% if data.skills %}
+            <h3>Skills</h3>
+            <p>{{ data.skills|join:", " }}</p>
+        {% endif %}
+
+        {% if data.experience %}
+            <h3>Work Experience</h3>
+
+            {% for exp in data.experience %}
+                <div class="item">
+                    <strong>{{ exp.title }}</strong>
+                    <p>{{ exp.company }} | {{ exp.dates }}</p>
+
+                    <ul>
+                        {% for bullet in exp.bullets %}
+                            <li>{{ bullet }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% if data.education %}
+            <h3>Education</h3>
+
+            {% for edu in data.education %}
+                <div class="item">
+                    <strong>{{ edu.degree }}</strong>
+                    <p>{{ edu.school }} | {{ edu.dates }}</p>
+                    <p>{{ edu.details|linebreaksbr }}</p>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% if data.projects %}
+            <h3>Projects</h3>
+
+            {% for project in data.projects %}
+                <div class="item">
+                    <strong>{{ project.name }}</strong>
+                    <p>{{ project.tech }}</p>
+                    <p>{{ project.description|linebreaksbr }}</p>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% if data.certifications %}
+            <h3>Certifications</h3>
+
+            <ul>
+                {% for cert in data.certifications %}
+                    <li>{{ cert }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+    </div>
+
+    <div class="actions">
+
+        <button onclick="window.print()">
+            Print Resume
+        </button>
+
+        <a href="{% url 'builder' %}" class="back">
+            Back to Builder
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+
+
+{% endblock %}

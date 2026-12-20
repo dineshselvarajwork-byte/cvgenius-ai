@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}Job Match Results | CareerLens{% endblock %}
+
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JD Match Results | ZenCV</title>
+</head>
+<body>
+
+    <h1>Job Description Match Results</h1>
+
+    <h2>Match Score: {{ r.match_score }}%</h2>
+
+    <h3>{{ r.verdict }}</h3>
+
+    <hr>
+
+    <h2>Matched Keywords</h2>
+
+    {% for keyword in r.matched_keywords %}
+        <p>✓ {{ keyword }}</p>
+    {% empty %}
+        <p>No matched keywords found.</p>
+    {% endfor %}
+
+    <hr>
+
+    <h2>Missing Keywords</h2>
+
+    {% for keyword in r.missing_keywords %}
+        <p>✗ {{ keyword }}</p>
+    {% empty %}
+        <p>No missing keywords found.</p>
+    {% endfor %}
+
+    <hr>
+
+    <h2>Matched Skills</h2>
+
+    {% for skill in r.matched_skills %}
+        <p>✓ {{ skill }}</p>
+    {% empty %}
+        <p>No matched skills found.</p>
+    {% endfor %}
+
+    <hr>
+
+    <h2>Missing Skills</h2>
+
+    {% for skill in r.missing_skills %}
+        <p>✗ {{ skill }}</p>
+    {% empty %}
+        <p>No missing skills found.</p>
+    {% endfor %}
+
+    <hr>
+
+    <h2>Suggestions</h2>
+
+    {% for suggestion in r.suggestions %}
+        <p>→ {{ suggestion }}</p>
+    {% endfor %}
+
+    <hr>
+
+    <p>Job Description Words: {{ r.jd_word_count }}</p>
+    <p>Resume Words: {{ r.resume_word_count }}</p>
+
+    <br>
+
+    <a href="{% url 'jd_match' %}">Try Another Job Description</a>
+
+    <br><br>
+
+    <a href="{% url 'home' %}">Back to Home</a>
+
+</body>
+</html>
+
+
+{% endblock %}

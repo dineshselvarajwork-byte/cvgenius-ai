@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Resume Analysis Results | ZenCV{% endblock %}
+
+{% block content %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis Results | ZenCV</title>
+</head>
+
+<body>
+
+    <h1>Resume Analysis Results</h1>
+
+    <h2>{{ r.filename }}</h2>
+
+    <h2>ATS Score: {{ r.ats_score }}/100</h2>
+
+    <p>Word Count: {{ r.word_count }}</p>
+
+    <hr>
+
+    <h2>Sections Found</h2>
+
+    {% for section in r.sections_found %}
+        <p>✓ {{ section }}</p>
+    {% empty %}
+        <p>No sections found.</p>
+    {% endfor %}
+
+    <h2>Missing Sections</h2>
+
+    {% for section in r.sections_missing %}
+        <p>✗ {{ section }}</p>
+    {% empty %}
+        <p>No missing sections.</p>
+    {% endfor %}
+
+    <hr>
+
+    <h2>Strengths</h2>
+
+    {% for item in r.strengths %}
+        <p>✓ {{ item }}</p>
+    {% empty %}
+        <p>No strengths identified.</p>
+    {% endfor %}
+
+    <h2>Weaknesses</h2>
+
+    {% for item in r.weaknesses %}
+        <p>• {{ item }}</p>
+    {% empty %}
+        <p>No weaknesses identified.</p>
+    {% endfor %}
+
+    <h2>Suggestions</h2>
+
+    {% for item in r.suggestions %}
+        <p>→ {{ item }}</p>
+    {% endfor %}
+
+    <hr>
+
+    <a href="{% url 'analyzer' %}">Analyze Another Resume</a>
+
+    <br><br>
+
+    <a href="{% url 'home' %}">Back to Home</a>
+
+</body>
+</html>
+
+
+{% endblock %}
